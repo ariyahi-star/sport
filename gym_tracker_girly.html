@@ -1,0 +1,317 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500&display=swap');
+
+.gw { padding: 1.5rem 0; font-family: 'DM Sans', var(--font-sans); }
+
+.gw h1 { font-family: 'DM Serif Display', serif; font-size: 26px; font-weight: 400; color: var(--color-text-primary); margin-bottom: 2px; }
+.gw .tagline { font-size: 12px; color: var(--color-text-tertiary); margin-bottom: 1.5rem; letter-spacing: 0.03em; }
+
+.petal-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 1.5rem; }
+.petal { border-radius: 50% 30% 50% 30%; padding: 14px 8px; text-align: center; border: 1px solid; }
+.petal-v { font-size: 22px; font-weight: 500; line-height: 1; }
+.petal-l { font-size: 10px; letter-spacing: 0.05em; margin-top: 4px; text-transform: uppercase; }
+.p1 { background: #FBEAF0; border-color: #F4C0D1; }
+.p1 .petal-v { color: #72243E; } .p1 .petal-l { color: #993556; }
+.p2 { background: #EEEDFE; border-color: #CECBF6; }
+.p2 .petal-v { color: #3C3489; } .p2 .petal-l { color: #534AB7; }
+.p3 { background: #FAEEDA; border-color: #FAC775; }
+.p3 .petal-v { color: #633806; } .p3 .petal-l { color: #854F0B; }
+.p4 { background: #E1F5EE; border-color: #9FE1CB; }
+.p4 .petal-v { color: #085041; } .p4 .petal-l { color: #0F6E56; }
+
+.motivation-banner {
+  border-radius: 16px; padding: 14px 16px; margin-bottom: 1.5rem;
+  background: #FBEAF0; border: 1px solid #F4C0D1;
+  display: flex; align-items: center; gap: 12px;
+}
+.mot-icon { font-size: 22px; flex-shrink: 0; }
+.mot-text { font-size: 13px; color: #72243E; font-style: italic; flex: 1; line-height: 1.4; }
+.mot-bar-wrap { flex-shrink: 0; width: 60px; }
+.mot-bar-track { background: #F4C0D1; border-radius: 99px; height: 6px; overflow: hidden; }
+.mot-bar-fill { height: 6px; border-radius: 99px; background: #D4537E; transition: width 0.4s; }
+.mot-pct { font-size: 10px; color: #993556; text-align: center; margin-top: 3px; }
+
+.cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.cal-month-title { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--color-text-primary); }
+.cal-nav { background: #FBEAF0; border: 1px solid #F4C0D1; color: #993556; border-radius: 50%; width: 28px; height: 28px; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; transition: background 0.15s; }
+.cal-nav:hover { background: #F4C0D1; }
+
+.day-headers { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 4px; }
+.day-hdr { text-align: center; font-size: 10px; color: var(--color-text-tertiary); text-transform: uppercase; padding: 4px 0; letter-spacing: 0.05em; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 1.5rem; }
+
+.day-cell {
+  aspect-ratio: 1; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; cursor: pointer; transition: all 0.15s; color: var(--color-text-secondary);
+  background: var(--color-background-secondary); border: 1px solid var(--color-border-tertiary);
+  flex-direction: column; gap: 1px; position: relative;
+}
+.day-cell:hover { border-color: #F4C0D1; color: #72243E; background: #FBEAF0; }
+.day-cell.empty { border-color: transparent; background: transparent; cursor: default; }
+.day-cell.today { border-color: #D4537E; color: #72243E; font-weight: 500; background: #FBEAF0; }
+.day-cell.done { background: #FBEAF0; border-color: #D4537E; color: #72243E; font-weight: 500; }
+.day-cell.done::after { content: '✦'; font-size: 7px; color: #D4537E; position: absolute; bottom: 3px; }
+.day-cell.rest { background: #EEEDFE; border-color: #AFA9EC; color: #3C3489; }
+.day-cell.rest::after { content: '·'; font-size: 10px; color: #7F77DD; position: absolute; bottom: 2px; }
+
+.form-card { background: #FBEAF0; border: 1px solid #F4C0D1; border-radius: 16px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; }
+.form-title { font-family: 'DM Serif Display', serif; font-size: 15px; color: #72243E; margin-bottom: 12px; }
+.form-row { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
+.form-row label { font-size: 11px; color: #993556; display: block; margin-bottom: 3px; }
+.form-row input[type="date"], .form-row select {
+  font-size: 12px; padding: 7px 10px; border-radius: 20px;
+  border: 1px solid #F4C0D1; background: white; color: #72243E;
+  font-family: 'DM Sans', sans-serif; outline: none;
+}
+.form-row input[type="date"] { width: 150px; }
+.form-row select { width: 160px; }
+.btn-save {
+  background: #D4537E; color: white; border: none; border-radius: 20px;
+  padding: 8px 18px; font-size: 12px; font-weight: 500; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; transition: opacity 0.15s;
+}
+.btn-save:hover { opacity: 0.85; }
+
+.badges-title { font-family: 'DM Serif Display', serif; font-size: 16px; color: var(--color-text-primary); margin-bottom: 10px; }
+.badges-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; }
+.badge-pill {
+  border-radius: 20px; padding: 6px 12px; border: 1px solid;
+  display: flex; align-items: center; gap: 6px; font-size: 12px;
+  transition: all 0.2s;
+}
+.badge-pill.locked { background: var(--color-background-secondary); border-color: var(--color-border-tertiary); color: var(--color-text-tertiary); }
+.badge-pill.locked .badge-icon { opacity: 0.25; }
+.badge-pill.earned { background: #FBEAF0; border-color: #D4537E; color: #72243E; }
+.badge-pill.earned { animation: pop 0.3s ease; }
+@keyframes pop { 0% { transform: scale(0.95); } 60% { transform: scale(1.05); } 100% { transform: scale(1); } }
+.badge-icon { font-size: 14px; }
+.badge-name { font-weight: 500; }
+
+.history-card { background: var(--color-background-secondary); border-radius: 16px; padding: 1rem 1.25rem; }
+.history-title { font-family: 'DM Serif Display', serif; font-size: 16px; color: var(--color-text-primary); margin-bottom: 10px; }
+.hist-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--color-border-tertiary); font-size: 12px; }
+.hist-row:last-child { border-bottom: none; }
+.hist-date { color: var(--color-text-primary); font-weight: 500; }
+.hist-tag { font-size: 10px; padding: 2px 9px; border-radius: 10px; }
+.ht-s { background: #FBEAF0; color: #72243E; border: 1px solid #F4C0D1; }
+.ht-r { background: #EEEDFE; color: #3C3489; border: 1px solid #CECBF6; }
+.btn-x { background: none; border: none; color: var(--color-text-tertiary); cursor: pointer; font-size: 11px; padding: 2px 4px; }
+.btn-x:hover { color: #D4537E; }
+.empty-hist { font-size: 12px; color: var(--color-text-tertiary); text-align: center; padding: 16px 0; font-style: italic; }
+</style>
+
+<div class="gw">
+
+<h2 class="sr-only">Tracker de séances de sport — calendrier, statistiques et badges de progression</h2>
+
+<h1>mon journal sport ✦</h1>
+<p class="tagline">chaque séance compte · tu es plus forte que tu ne le crois</p>
+
+<div class="petal-stats" id="petalStats"></div>
+
+<div class="motivation-banner" id="motBanner"></div>
+
+<div class="cal-header">
+  <button class="cal-nav" id="prevM">‹</button>
+  <span class="cal-month-title" id="calTitle"></span>
+  <button class="cal-nav" id="nextM">›</button>
+</div>
+<div class="day-headers">
+  <div class="day-hdr">L</div><div class="day-hdr">M</div><div class="day-hdr">M</div>
+  <div class="day-hdr">J</div><div class="day-hdr">V</div><div class="day-hdr">S</div>
+  <div class="day-hdr">D</div>
+</div>
+<div class="cal-grid" id="calGrid"></div>
+
+<div class="form-card">
+  <div class="form-title">ajouter une journée</div>
+  <div class="form-row">
+    <div><label>date</label><input type="date" id="iDate"></div>
+    <div><label>type</label>
+      <select id="iType">
+        <option value="seance">séance salle 💪</option>
+        <option value="repos">repos bien mérité 🌸</option>
+      </select>
+    </div>
+    <div style="padding-bottom:1px"><button class="btn-save" onclick="addE()">enregistrer</button></div>
+  </div>
+</div>
+
+<div class="badges-title">mes badges</div>
+<div class="badges-grid" id="badgesGrid"></div>
+
+<div class="history-card">
+  <div class="history-title">historique récent</div>
+  <div id="histList"></div>
+</div>
+
+</div>
+
+<script>
+const MFR = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
+let data = JSON.parse(localStorage.getItem("gym_girly") || "{}");
+let vy = new Date().getFullYear(), vm = new Date().getMonth();
+
+document.getElementById("iDate").valueAsDate = new Date();
+
+const BADGES = [
+  { id:"b1", icon:"🌸", name:"première séance", req: s => s.total >= 1 },
+  { id:"b2", icon:"🌷", name:"5 séances", req: s => s.total >= 5 },
+  { id:"b3", icon:"🌺", name:"10 séances", req: s => s.total >= 10 },
+  { id:"b4", icon:"🌻", name:"20 séances", req: s => s.total >= 20 },
+  { id:"b5", icon:"✨", name:"3 semaines d'affilée", req: s => s.maxStreak >= 3 },
+  { id:"b6", icon:"💫", name:"5 semaines d'affilée", req: s => s.maxStreak >= 5 },
+  { id:"b7", icon:"👑", name:"objectif 60 kg atteint", req: s => s.goalDone },
+];
+
+const QUOTES = [
+  "chaque rep te rapproche de la version la plus forte de toi ✦",
+  "tu n'as pas à être parfaite, juste constante 🌸",
+  "la douleur d'aujourd'hui, c'est la force de demain ✦",
+  "une petite séance vaut mieux qu'aucune 🌷",
+  "ton corps fait quelque chose d'incroyable — honore-le ✦",
+  "progress, not perfection 🌺",
+];
+
+function key(y,m,d){ return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`; }
+
+function stats(){
+  const keys = Object.keys(data).sort();
+  const total = keys.filter(k=>data[k]==="seance").length;
+  const now = new Date();
+  const month = keys.filter(k=>{
+    const d=new Date(k+"T00:00:00");
+    return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()&&data[k]==="seance";
+  }).length;
+  const wks={};
+  keys.filter(k=>data[k]==="seance").forEach(k=>{
+    const d=new Date(k+"T00:00:00");
+    const w=wkNum(d);
+    wks[w]=1;
+  });
+  const ws=Object.keys(wks).sort();
+  let cur=0,maxS=0;
+  for(let i=0;i<ws.length;i++){
+    if(i===0) cur=1;
+    else{
+      const a=ws[i-1].split('-').map(Number), b=ws[i].split('-').map(Number);
+      const gap=(b[0]-a[0])*52+(b[1]-a[1]);
+      cur=gap===1?cur+1:1;
+    }
+    if(cur>maxS) maxS=cur;
+  }
+  const currWk=wkNum(now).join('-');
+  const lastWk=ws[ws.length-1];
+  const streak=lastWk===currWk?cur:0;
+  return {total, month, streak, maxStreak:maxS, goalDone:false};
+}
+
+function wkNum(d){
+  const j=new Date(d.getFullYear(),0,4);
+  return [d.getFullYear(), Math.floor((d-j)/604800000)+1];
+}
+
+function addE(){
+  const dt=document.getElementById("iDate").value;
+  const tp=document.getElementById("iType").value;
+  if(!dt) return;
+  data[dt]=tp; save(); render();
+}
+function delE(k){ delete data[k]; save(); render(); }
+function save(){ localStorage.setItem("gym_girly", JSON.stringify(data)); }
+
+function render(){
+  const s=stats();
+  renderPetals(s);
+  renderBanner(s);
+  renderCal();
+  renderBadges(s);
+  renderHist();
+}
+
+function renderPetals(s){
+  const thisWeek = Object.keys(data).filter(k=>{
+    const d=new Date(k+"T00:00:00"), n=new Date();
+    const diff=(n-d)/86400000;
+    return diff>=0&&diff<7&&data[k]==="seance";
+  }).length;
+  document.getElementById("petalStats").innerHTML=`
+    <div class="petal p1"><div class="petal-v">${s.total}</div><div class="petal-l">total</div></div>
+    <div class="petal p2"><div class="petal-v">${s.month}</div><div class="petal-l">ce mois</div></div>
+    <div class="petal p3"><div class="petal-v">${s.streak}</div><div class="petal-l">semaines</div></div>
+    <div class="petal p4"><div class="petal-v">${thisWeek}</div><div class="petal-l">cette sem.</div></div>
+  `;
+}
+
+function renderBanner(s){
+  const goal=5, pct=Math.min(100,Math.round((s.streak/goal)*100));
+  const q=QUOTES[s.total%QUOTES.length];
+  const icon=s.streak>=3?"🔥":s.streak>=1?"🌷":"🌸";
+  document.getElementById("motBanner").innerHTML=`
+    <div class="mot-icon" style="font-size:22px">${icon}</div>
+    <div class="mot-text">${q}</div>
+    <div class="mot-bar-wrap">
+      <div class="mot-bar-track"><div class="mot-bar-fill" style="width:${pct}%"></div></div>
+      <div class="mot-pct">${s.streak}/${goal} sem.</div>
+    </div>
+  `;
+}
+
+function renderCal(){
+  document.getElementById("calTitle").textContent=`${MFR[vm]} ${vy}`;
+  const grid=document.getElementById("calGrid"); grid.innerHTML="";
+  const first=new Date(vy,vm,1);
+  const offset=(first.getDay()+6)%7;
+  const days=new Date(vy,vm+1,0).getDate();
+  const today=new Date();
+  for(let i=0;i<offset;i++){const c=document.createElement("div");c.className="day-cell empty";grid.appendChild(c);}
+  for(let d=1;d<=days;d++){
+    const k=key(vy,vm,d), tp=data[k];
+    const isT=today.getDate()===d&&today.getMonth()===vm&&today.getFullYear()===vy;
+    const cell=document.createElement("div");
+    let cls="day-cell";
+    if(isT) cls+=" today";
+    if(tp==="seance") cls+=" done";
+    if(tp==="repos") cls+=" rest";
+    cell.className=cls;
+    cell.innerHTML=`<span style="font-size:12px">${d}</span>`;
+    cell.title=tp==="seance"?"séance salle":tp==="repos"?"repos mérité":"ajouter";
+    cell.onclick=()=>{ document.getElementById("iDate").value=k; document.querySelector(".form-card").scrollIntoView({behavior:"smooth",block:"nearest"}); };
+    grid.appendChild(cell);
+  }
+}
+
+function renderBadges(s){
+  document.getElementById("badgesGrid").innerHTML=BADGES.map(b=>{
+    const e=b.req(s);
+    return `<div class="badge-pill ${e?'earned':'locked'}">
+      <span class="badge-icon" style="font-size:14px">${b.icon}</span>
+      <span class="badge-name">${b.name}</span>
+    </div>`;
+  }).join('');
+}
+
+function renderHist(){
+  const keys=Object.keys(data).sort().reverse().slice(0,12);
+  const el=document.getElementById("histList");
+  if(!keys.length){el.innerHTML='<div class="empty-hist">aucune séance encore — la première est la plus importante 🌸</div>';return;}
+  el.innerHTML=keys.map(k=>{
+    const d=new Date(k+"T00:00:00");
+    const label=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+    const tag=data[k]==="seance"
+      ?'<span class="hist-tag ht-s">séance 💪</span>'
+      :'<span class="hist-tag ht-r">repos 🌸</span>';
+    return `<div class="hist-row">
+      <span class="hist-date">${label}</span>
+      ${tag}
+      <button class="btn-x" onclick="delE('${k}')">✕</button>
+    </div>`;
+  }).join('');
+}
+
+document.getElementById("prevM").onclick=()=>{ vm--; if(vm<0){vm=11;vy--;} renderCal(); document.getElementById("calTitle").textContent=`${MFR[vm]} ${vy}`; };
+document.getElementById("nextM").onclick=()=>{ vm++; if(vm>11){vm=0;vy++;} renderCal(); document.getElementById("calTitle").textContent=`${MFR[vm]} ${vy}`; };
+
+render();
+</script>
